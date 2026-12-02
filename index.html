@@ -3,147 +3,389 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portal educativo Cursos con el Profe Damián.">
-  <title>Cursos con el Profe Damián</title>
+  <meta name="description" content="Aprende con el Profe Damián: informática, programación, diseño asistido por computadora y asesoría académica.">
+  <meta name="theme-color" content="#07152e">
+  <title>Aprende con el Profe Damián</title>
   <style>
     :root {
-      --navy: #102542;
-      --blue: #1769aa;
-      --sky: #39a9db;
-      --light: #eef6fb;
-      --white: #ffffff;
-      --ink: #203247;
+      --navy: #07152e;
+      --navy-2: #0b2345;
+      --blue: #1479d1;
+      --cyan: #38d6ee;
+      --violet: #8b6cff;
+      --white: #f7fbff;
+      --muted: #bfd0e6;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: linear-gradient(145deg, #eef6fb 0%, #dcecf7 100%);
-      display: flex;
-      flex-direction: column;
+      color: var(--white);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(20,121,209,.30), transparent 38%),
+        radial-gradient(ellipse at 88% 35%, rgba(139,108,255,.22), transparent 35%),
+        linear-gradient(135deg, #061329 0%, #0b2345 55%, #07152e 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
     }
     header {
-      padding: 22px 7%;
-      color: var(--white);
-      background: var(--navy);
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
+      padding: 22px clamp(22px, 7vw, 100px);
+      border-bottom: 1px solid rgba(180,220,255,.13);
+      background: rgba(5,17,38,.72);
+      backdrop-filter: blur(14px);
     }
-    .brand { font-size: 1.1rem; font-weight: 700; letter-spacing: .3px; }
-    .tag { color: #c9e8fa; font-size: .9rem; }
-    main {
-      flex: 1;
-      width: min(1100px, 90%);
-      margin: auto;
-      padding: 76px 0;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
+    .brand {
+      display: flex;
       align-items: center;
-      gap: 48px;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #061329;
+      background: linear-gradient(135deg, var(--cyan), #7da9ff);
+      box-shadow: 0 0 22px rgba(56,214,238,.28);
+      font-size: 1.25rem;
+    }
+    .tag { color: #b9d7f4; font-size: .9rem; letter-spacing: .5px; }
+    main { position: relative; z-index: 1; }
+    .hero {
+      width: min(1200px, 88%);
+      margin: auto;
+      min-height: 520px;
+      padding: 82px 0 66px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 54px;
     }
     .eyebrow {
-      color: var(--blue);
-      font-size: .82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-    h1 {
-      color: var(--navy);
-      font-size: clamp(2.5rem, 6vw, 4.6rem);
-      line-height: 1.04;
-      margin: 16px 0;
-    }
-    .intro {
-      max-width: 580px;
-      color: #526579;
-      font-size: 1.12rem;
-      line-height: 1.7;
-      margin-bottom: 30px;
-    }
-    .course-button {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 17px 26px;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    h1 {
+      margin: 20px 0 18px;
+      max-width: 700px;
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      line-height: .99;
+      letter-spacing: -2.8px;
+    }
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(90deg, #55e3f2, #86a9ff 55%, #b99bff);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .intro {
+      max-width: 590px;
+      margin: 0;
+      color: #c0d0e5;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 1px solid rgba(56,214,238,.65);
       border-radius: 12px;
-      color: var(--white);
-      background: var(--blue);
+      color: #061329;
+      background: linear-gradient(100deg, #55e3f2, #8eb7ff);
       text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(23, 105, 170, .22);
-      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(56,214,238,.17);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
     }
-    .course-button:hover {
-      background: var(--navy);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px rgba(16, 37, 66, .2);
+    .primary-link:hover { transform: translateY(-4px); box-shadow: 0 15px 34px rgba(56,214,238,.3); filter: brightness(1.08); }
+    .hero-art {
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      border: 1px solid rgba(164,213,255,.25);
+      border-radius: 30px;
+      background: #0b2345;
+      box-shadow: 0 28px 75px rgba(0,0,0,.34), 0 0 55px rgba(20,121,209,.12);
     }
-    .course-button:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
-    .visual {
-      min-height: 300px;
-      border-radius: 28px;
-      padding: 34px;
-      color: var(--white);
-      background: linear-gradient(150deg, var(--blue), var(--navy));
-      box-shadow: 0 22px 50px rgba(16, 37, 66, .18);
+    .hero-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .62;
+      filter: saturate(1.12);
+    }
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(5,18,42,.1), rgba(5,18,42,.86));
+    }
+    .art-caption {
+      position: absolute;
+      z-index: 1;
+      left: 28px;
+      right: 28px;
+      bottom: 26px;
+    }
+    .art-caption strong { display: block; font-size: 1.55rem; margin-bottom: 7px; }
+    .art-caption span { color: #d2e5f8; line-height: 1.55; }
+    .art-chip {
+      position: absolute;
+      z-index: 1;
+      top: 22px;
+      right: 22px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      background: rgba(5,18,42,.62);
+      color: #d9faff;
+      font-size: .78rem;
+      backdrop-filter: blur(8px);
+    }
+    .courses {
+      width: min(1200px, 88%);
+      margin: 0 auto;
+      padding: 24px 0 92px;
+    }
+    .section-heading { text-align: center; margin-bottom: 34px; }
+    .section-heading p {
+      margin: 0 0 10px;
+      color: var(--cyan);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+    .section-heading h2 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.8rem); }
+    .section-heading .subheading { margin: 12px auto 0; max-width: 620px; color: var(--muted); line-height: 1.6; }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .course-card {
+      position: relative;
+      min-height: 310px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+      justify-content: flex-end;
+      border: 1px solid rgba(171,211,255,.2);
+      border-radius: 20px;
+      color: var(--white);
+      text-decoration: none;
+      background: #102c50;
+      box-shadow: 0 15px 35px rgba(0,0,0,.2);
+      isolation: isolate;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
     }
-    .visual .icon { font-size: 5rem; margin-bottom: 18px; }
-    .visual h2 { margin: 0 0 10px; font-size: 1.6rem; }
-    .visual p { margin: 0; color: #d7ebf8; line-height: 1.6; }
+    .course-card img {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .55s ease, filter .35s ease;
+      filter: saturate(.9) brightness(.75);
+    }
+    .course-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5,17,38,.04) 5%, rgba(5,17,38,.48) 43%, rgba(5,17,38,.97) 100%);
+    }
+    .course-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(56,214,238,.8);
+      box-shadow: 0 22px 45px rgba(0,0,0,.32), 0 0 28px rgba(56,214,238,.14);
+    }
+    .course-card:hover img { transform: scale(1.08); filter: saturate(1.15) brightness(.88); }
+    .course-content { padding: 22px; }
+    .course-number {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--cyan);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+    }
+    .course-card h3 { margin: 0 0 10px; font-size: 1.22rem; line-height: 1.25; }
+    .course-card p { margin: 0 0 17px; color: #c6d8ec; font-size: .9rem; line-height: 1.5; }
+    .card-cta { display: inline-flex; align-items: center; gap: 8px; color: #75e7f2; font-size: .88rem; font-weight: 800; }
+    .course-card:focus-visible, .primary-link:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .info-note {
+      margin: 28px auto 0;
+      max-width: 760px;
+      text-align: center;
+      color: #aebfd5;
+      font-size: .88rem;
+      line-height: 1.6;
+    }
     footer {
-      padding: 22px 7%;
+      position: relative;
+      z-index: 1;
+      padding: 25px 7%;
+      border-top: 1px solid rgba(180,220,255,.13);
+      background: rgba(4,14,32,.8);
+      color: #aebfd5;
       text-align: center;
-      color: #d8e7f3;
-      background: var(--navy);
-      font-size: .9rem;
+      font-size: .88rem;
     }
-    @media (max-width: 760px) {
-      header { align-items: flex-start; flex-direction: column; }
-      main { grid-template-columns: 1fr; padding: 54px 0; gap: 34px; }
-      .visual { min-height: 230px; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr  .9fr; gap: 30px; }
+      .course-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      header { align-items: flex-start; flex-direction: column; padding: 18px 6%; }
+      .hero { width: 88%; grid-template-columns: 1fr; padding: 62px 0 48px; gap: 34px; }
+      h1 { letter-spacing: -1.8px; }
+      .hero-art { min-height: 270px; }
+      .courses { padding-bottom: 64px; }
+    }
+    @media (max-width: 480px) {
+      .course-grid { grid-template-columns: 1fr; }
+      .course-card { min-height: 285px; }
+      .tag { font-size: .82rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">PROFE DAMIÁN</div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">⌘</span> PROFE DAMIÁN</div>
     <div class="tag">Aprender · Crear · Innovar</div>
   </header>
 
   <main>
-    <section>
-      <div class="eyebrow">Tu espacio de aprendizaje</div>
-      <h1>Cursos con el Profe Damián</h1>
-      <p class="intro">
-        Bienvenidos a un espacio para aprender, experimentar y desarrollar
-        nuevas habilidades mediante la tecnología y la educación.
-      </p>
-      <a class="course-button" href="#cursos" aria-label="Ir a Cursos con el Profe Damian">
-        Cursos con el Profe Damian <span aria-hidden="true">→</span>
-      </a>
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <div class="eyebrow">Tu espacio de aprendizaje</div>
+        <h1 id="main-title">Aprende con <span>el Profe Damián</span></h1>
+        <p class="intro">
+          Explora el mundo de la tecnología, desarrolla nuevas habilidades y convierte tus ideas en proyectos.
+          Un espacio para aprender informática, programación y mucho más.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#areas">Explorar áreas de aprendizaje <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85" alt="Placa electrónica y componentes tecnológicos">
+        <div class="art-chip">TECNOLOGÍA • CREATIVIDAD • FUTURO</div>
+        <div class="art-caption">
+          <strong>Aprende. Experimenta. Crea.</strong>
+          <span>La tecnología abre nuevas posibilidades para transformar ideas en soluciones.</span>
+        </div>
+      </div>
     </section>
 
-    <aside class="visual" id="cursos">
-      <div class="icon" aria-hidden="true">🎓</div>
-      <h2>¡Bienvenidos!</h2>
-      <p>Muy pronto encontrarás aquí cursos, materiales, actividades y recursos educativos.</p>
-    </aside>
+    <section class="courses" id="areas" aria-labelledby="courses-title">
+      <div class="section-heading">
+        <p>Comienza tu recorrido</p>
+        <h2 id="courses-title">Áreas de aprendizaje</h2>
+        <div class="subheading">Elegí el área que te interesa y descubrí nuevas herramientas para aprender y desarrollar tus capacidades.</div>
+      </div>
+
+      <div class="course-grid">
+        <a class="course-card" href="#informatica" aria-label="Informática desde cero">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Persona aprendiendo frente a una computadora" loading="lazy">
+          <div class="course-content">
+            <span class="course-number">01 / INFORMÁTICA</span>
+            <h3>Informática desde 0</h3>
+            <p>Conocé las herramientas digitales y aprendé paso a paso.</p>
+            <span class="card-cta">Explorar área <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="course-card" href="#programacion" aria-label="Introducción a la Programación">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=85" alt="Equipo trabajando con computadoras y tecnología" loading="lazy">
+          <div class="course-content">
+            <span class="course-number">02 / DESARROLLO</span>
+            <h3>Introducción a la Programación</h3>
+            <p>Desarrollá el pensamiento lógico y creá tus primeros programas.</p>
+            <span class="card-cta">Explorar área <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="course-card" href="#diseno" aria-label="Diseño Asistido por Computadora">
+          <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=85" alt="Diseño técnico y trabajo con tecnología" loading="lazy">
+          <div class="course-content">
+            <span class="course-number">03 / DISEÑO DIGITAL</span>
+            <h3>Diseño Asistido por Computadora</h3>
+            <p>Explorá el dibujo técnico y la creación de diseños digitales.</p>
+            <span class="card-cta">Explorar área <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="course-card" href="#asesoria" aria-label="Asesoría Académica">
+          <img src="https://images.unsplash.com/photo-152220ㅤ2176988-66273c2fd55f?auto=format&fit=crop&w=800&q=85" alt="Estudiantes colaborando en una actividad académica" loading="lazy">
+          <div class="course-content">
+            <span class="course-number">04 / ACOMPAÑAMIENTO</span>
+            <h3>Asesoría Académica</h3>
+            <p>Orientación y acompañamiento para tus actividades y proyectos.</p>
+            <span class="card-cta">Explorar área <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+      <p class="info-note">Los espacios de cada área se irán completando con cursos, materiales y actividades.</p>
+    </section>
+
+    <section class="courses" aria-label="Información de las áreas">
+      <div id="informatica"></div>
+      <div id="programacion"></div>
+      <div id="diseno"></div>
+      <div id="asesoria"></div>
+    </section>
   </main>
 
   <footer>
-    © 2026 Cursos con el Profe Damián · Educación y tecnología
+    © 2026 Aprende con el Profe Damián · Educación y tecnología
   </footer>
 </body>
 </html>
