@@ -265,6 +265,97 @@
       line-height: 1.6;
     }
 
+
+    .learning-section {
+      width: min(1200px, 88%);
+      margin: 0 auto 86px;
+      padding: 58px 34px;
+      border: 1px solid rgba(171,211,255,.2);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(13,42,78,.9), rgba(7,21,46,.94));
+      box-shadow: 0 22px 55px rgba(0,0,0,.24);
+      scroll-margin-top: 24px;
+    }
+    .learning-intro {
+      max-width: 760px;
+      margin: -12px auto 34px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.75;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .tool-card {
+      overflow: hidden;
+      border: 1px solid rgba(171,211,255,.18);
+      border-radius: 19px;
+      background: rgba(255,255,255,.045);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56,214,238,.65);
+      box-shadow: 0 16px 34px rgba(0,0,0,.24);
+    }
+    .tool-image {
+      position: relative;
+      height: 165px;
+      overflow: hidden;
+      background: #102c50;
+    }
+    .tool-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .4s ease;
+      filter: brightness(.78) saturate(1.05);
+    }
+    .tool-card:hover .tool-image img { transform: scale(1.06); }
+    .tool-icon {
+      position: absolute;
+      left: 18px;
+      bottom: -22px;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 3px solid #102c50;
+      border-radius: 15px;
+      color: white;
+      font-size: 1.55rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0,0,0,.3);
+    }
+    .tool-icon.windows { background: #087cd5; }
+    .tool-icon.word { background: #185abd; }
+    .tool-icon.powerpoint { background: #d24726; }
+    .tool-icon.excel { background: #107c41; }
+    .tool-icon.publisher { background: #077c70; }
+    .tool-icon.access { background: #a4373a; }
+    .tool-icon svg { width: 29px; height: 29px; }
+    .tool-content { padding: 34px 20px 22px; }
+    .tool-content h3 { margin: 0 0 9px; font-size: 1.2rem; }
+    .tool-content p { margin: 0; color: #c6d8ec; font-size: .91rem; line-height: 1.65; }
+    .tool-level {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--cyan);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) {
+      .learning-section { padding: 42px 18px; }
+      .tool-grid { grid-template-columns: 1fr; }
+      .tool-image { height: 185px; }
+    }
+
     .contact-section {
       width: min(1200px, 88%);
       margin: 0 auto 82px;
@@ -447,6 +538,84 @@
       <p class="info-note">Los espacios de cada área se irán completando con cursos, materiales y actividades.</p>
     </section>
 
+
+    <section id="informatica" class="learning-section" aria-labelledby="informatica-title">
+      <div class="section-heading">
+        <p>Aprendé paso a paso</p>
+        <h2 id="informatica-title">Informática desde 0</h2>
+        <div class="subheading">Conocé las herramientas esenciales para estudiar, trabajar y crear contenidos digitales.</div>
+      </div>
+      <p class="learning-intro">En este recorrido aprenderás desde el manejo básico de la computadora hasta la creación de documentos, presentaciones, planillas de cálculo, publicaciones y bases de datos.</p>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-image">
+            <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=900&q=85" alt="Computadora de escritorio con monitor y teclado" loading="lazy">
+            <span class="tool-icon windows" aria-label="Icono de Windows"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.8 10.4 3.6v7.8H2V4.8Zm9.4-1.3L22 2v9.4H11.4V3.5ZM2 12.6h8.4v7.8L2 19.2v-6.6Zm9.4 0H22V22l-10.6-1.5v-7.9Z"/></svg></span>
+          </div>
+          <div class="tool-content">
+            <h3>Windows</h3>
+            <p>Aprendé a utilizar el sistema operativo: escritorio, ventanas, archivos, carpetas, configuración y herramientas básicas para administrar la computadora.</p>
+            <span class="tool-level">Sistema operativo</span>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-image">
+            <img src="https://images.unsplash.com/photo-1455390582262-044c반?auto=format&fit=crop&w=900&q=85" alt="Persona escribiendo y organizando un documento" loading="lazy">
+            <span class="tool-icon word" aria-label="Icono de Word">W</span>
+          </div>
+          <div class="tool-content">
+            <h3>Microsoft Word</h3>
+            <p>Creá y editá documentos de texto. Aprendé a aplicar formatos, insertar imágenes y tablas, configurar páginas y preparar trabajos con buena presentación.</p>
+            <span class="tool-level">Procesador de textos</span>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-image">
+            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=900&q=85" alt="Presentación proyectada durante una clase" loading="lazy">
+            <span class="tool-icon powerpoint" aria-label="Icono de PowerPoint">P</span>
+          </div>
+          <div class="tool-content">
+            <h3>Microsoft PowerPoint</h3>
+            <p>Diseñá presentaciones con diapositivas, textos, imágenes, formas, gráficos, transiciones y animaciones para comunicar tus ideas con claridad.</p>
+            <span class="tool-level">Presentaciones</span>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-image">
+            <img src="https://images.unsplash.com/photo-1468779036391-523efe7c0900?auto=format&fit=crop&w=900&q=85" alt="Planificación y análisis de datos en una computadora" loading="lazy">
+            <span class="tool-icon excel" aria-label="Icono de Excel">X</span>
+          </div>
+          <div class="tool-content">
+            <h3>Microsoft Excel</h3>
+            <p>Organizá información en hojas de cálculo. Utilizá celdas, filas, columnas, fórmulas, funciones, gráficos y herramientas para analizar datos.</p>
+            <span class="tool-level">Hojas de cálculo</span>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-image">
+            <img src="https://images.unsplash.com/photo-150印?auto=format&fit=crop&w=900&q=85" alt="Material gráfico y publicaciones impresas sobre una mesa" loading="lazy">
+            <span class="tool-icon publisher" aria-label="Icono de Publisher">Pu</span>
+          </div>
+          <div class="tool-content">
+            <h3>Microsoft Publisher</h3>
+            <p>Elaborá materiales de diseño editorial como folletos, tarjetas, invitaciones, afiches y boletines, combinando textos, imágenes y elementos gráficos.</p>
+            <span class="tool-level">Diseño y publicaciones</span>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-image">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85" alt="Servidores y tecnología para almacenar información" loading="lazy">
+            <span class="tool-icon access" aria-label="Icono de Access">A</span>
+          </div>
+          <div class="tool-content">
+            <h3>Microsoft Access</h3>
+            <p>Descubrí cómo crear bases de datos, organizar información mediante tablas, relacionar datos y diseñar consultas, formularios e informes.</p>
+            <span class="tool-level">Bases de datos</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="courses" aria-label="Próximas propuestas de aprendizaje">
       <div class="section-heading">
         <p>Seguimos creciendo</p>
@@ -454,7 +623,7 @@
         <div class="subheading">Cada área contará con sus propios cursos, recursos, actividades prácticas y materiales de apoyo.</div>
       </div>
       <div class="course-grid">
-        <div id="informatica" class="course-card" style="min-height:190px;padding:24px;justify-content:center"><span class="course-number">01 / INFORMÁTICA</span><h3>Informática desde 0</h3><p>Contenido en preparación.</p></div>
+        
         <div id="programacion" class="course-card" style="min-height:190px;padding:24px;justify-content:center"><span class="course-number">02 / PROGRAMACIÓN</span><h3>Introducción a la Programación</h3><p>Contenido en preparación.</p></div>
         <div id="diseno" class="course-card" style="min-height:190px;padding:24px;justify-content:center"><span class="course-number">03 / DISEÑO</span><h3>Diseño Asistido por Computadora</h3><p>Contenido en preparación.</p></div>
         <div id="asesoria" class="course-card" style="min-height:190px;padding:24px;justify-content:center"><span class="course-number">04 / ASESORÍA</span><h3>Asesoría Académica</h3><p>Contenido en preparación.</p></div>
