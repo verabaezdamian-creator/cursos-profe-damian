@@ -199,6 +199,54 @@
       inset: 0;
       background: linear-gradient(135deg, rgba(5,18,42,.1), rgba(5,18,42,.86));
     }
+
+    .learning-overlay { left: 26px; right: 26px; bottom: 24px; }
+    .learning-overlay h2 {
+      margin: 0 0 14px;
+      color: #fff;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      line-height: 1.15;
+      letter-spacing: -.5px;
+    }
+    .hero-area-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .hero-area-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid rgba(202,230,255,.28);
+      border-radius: 10px;
+      color: #f5fbff;
+      background: rgba(5,18,42,.7);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 700;
+      line-height: 1.35;
+      backdrop-filter: blur(8px);
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .hero-area-links a:hover,
+    .hero-area-links a:focus-visible {
+      border-color: var(--cyan);
+      background: rgba(20,121,209,.8);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .hero-area-links a span { flex: 0 0 auto; color: var(--cyan); }
+    @media (max-width: 700px) {
+      .hero-area-links { grid-template-columns: 1fr; gap: 7px; }
+      .learning-overlay { left: 18px; right: 18px; bottom: 18px; }
+      .learning-overlay h2 { margin-bottom: 10px; font-size: 1.5rem; }
+      .hero-art { min-height: 390px; }
+      .hero-area-links a { padding: 9px 11px; font-size: .8rem; }
+    }
+
     .art-caption {
       position: absolute;
       z-index: 1;
@@ -524,9 +572,14 @@
       <div class="hero-art">
         <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85" alt="Placa electrónica y componentes tecnológicos">
         <div class="art-chip">TECNOLOGÍA • CREATIVIDAD • FUTURO</div>
-        <div class="art-caption">
-          <strong>Aprende. Experimenta. Crea.</strong>
-          <span>La tecnología abre nuevas posibilidades para transformar ideas en soluciones.</span>
+        <div class="art-caption learning-overlay">
+          <h2>Áreas de Aprendizaje</h2>
+          <nav class="hero-area-links" aria-label="Áreas de aprendizaje">
+            <a href="#informatica">Informática desde 0 <span aria-hidden="true">↗</span></a>
+            <a href="#programacion">Introducción a la Programación <span aria-hidden="true">↗</span></a>
+            <a href="#diseno">Diseño Asistido por Computadora <span aria-hidden="true">↗</span></a>
+            <a href="#asesoria">Asesoría Académica <span aria-hidden="true">↗</span></a>
+          </nav>
         </div>
       </div>
     </section>
